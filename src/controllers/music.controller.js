@@ -17,7 +17,23 @@ async function createMusic(req, res){
         const {title} = req.body;
         const file = req.file;
 
-        // For simplicity, use a placeholder URI
+        // Validate file existence and type
+if (!file) {
+    return res.status(400).json({ message: "No file uploaded" });
+}
+
+ // Validate MIME type
+ const allowedTypes = ['audio/mpeg', 'audio/wav', 'audio/mp3'];
+ if (!allowedTypes.includes(file.mimetype)) {
+     return res.status(400).json({ message: "Invalid file type" });
+}
+
+ // Validate size (Multer already enforces 10MB limit)
+ if (file.size > 10 * 1024 * 1024) {
+     return res.status(400).json({ message: "File too large" });
+}
+
+ // For simplicity, use a placeholder URI
         const uri = file ? `http://localhost:3000/uploads/${file.filename}` : 'no file';
 
         return res.status(201).json({ message: "Music created", music: { title, uri } });
