@@ -28,7 +28,7 @@ if (!file) {
      return res.status(400).json({ message: "Invalid file type" });
 }
 
- // Validate size (Multer already enforces 10MB limit) // limit hit//
+ // Validate size (Multer already enforces 10MB limit) // limit hit//   
  if (file.size > 10 * 1024 * 1024) {
      return res.status(400).json({ message: "File too large" });
 }
