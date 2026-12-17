@@ -42,10 +42,3 @@ if (!file) {
     }
 }
 
-// this is working part of the this api after this the next --- api is going to build
-// this is working part of the this api after this the next --- api is going to build
-// this is working part of the this api after this the next --- api is going to build
-// this is working part of the this api after this the next --- api is going to build
-// this is working part of the this api after this the next --- api is going to build
-// this is working part of the this api after this the next --- api is going to build
-// this is working part of the this api after this the next --- api is going to build
